@@ -218,3 +218,13 @@ tool: shell, node --test
 2026-12-23T17:18:29.163Z [[POLICY_HOLD] Handler audit-log-append placed on policy hold.] undefined
 2026-12-23T17:18:29.174Z [REPORT] Generated morning report at runs/morning-report.html
 2026-12-23T17:18:29.176Z [REPORT] Night shift completed successfully.
+2026-12-23T18:11:17.349Z [RESTART] Resumed run run-1798045394944 from checkpoint (restart count: 1)
+2026-12-23T18:11:18.247Z [SHIFT] Fatal error in night shift runner: Command failed: git checkout -b night-shift/idempotency-fixes
+fatal: a branch named 'night-shift/idempotency-fixes' already exists
+
+2026-12-23T18:11:18.255Z [REPORT] Generated morning report at runs/morning-report.html
+2026-12-23T18:11:27.483Z [RESTART] Resumed run run-1798045394944 from checkpoint (restart count: 2)
+2026-12-23T18:11:28.316Z [SHIFT] Fatal error in night shift runner: Command failed: git checkout -b night-shift/idempotency-fixes
+fatal: a branch named 'night-shift/idempotency-fixes' already exists
+
+2026-12-23T18:11:28.324Z [REPORT] Generated morning report at runs/morning-report.html
