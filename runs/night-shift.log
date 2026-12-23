@@ -228,3 +228,23 @@ fatal: a branch named 'night-shift/idempotency-fixes' already exists
 fatal: a branch named 'night-shift/idempotency-fixes' already exists
 
 2026-12-23T18:11:28.324Z [REPORT] Generated morning report at runs/morning-report.html
+2026-12-23T18:16:54.659Z [RESTART] Resumed run run-1798045394944 from checkpoint (restart count: 3)
+2026-12-23T18:16:55.373Z [SHIFT] Fatal error in night shift runner: Command failed: git checkout -b night-shift/idempotency-fixes
+fatal: a branch named 'night-shift/idempotency-fixes' already exists
+
+2026-12-23T18:16:55.380Z [REPORT] Generated morning report at runs/morning-report.html
+2026-12-23T18:17:31.562Z [RESTART] Resumed run run-1798045394944 from checkpoint (restart count: 4)
+2026-12-23T18:17:32.365Z [SHIFT] Fatal error in night shift runner: Command failed: git checkout -b night-shift/idempotency-fixes
+fatal: a branch named 'night-shift/idempotency-fixes' already exists
+
+2026-12-23T18:17:32.374Z [REPORT] Generated morning report at runs/morning-report.html
+2026-12-23T18:19:03.478Z [RESTART] Resumed run run-1798045394944 from checkpoint (restart count: 5)
+2026-12-23T18:19:04.440Z [SHIFT] Fatal error in night shift runner: Command failed: git checkout -b night-shift/idempotency-fixes
+fatal: a branch named 'night-shift/idempotency-fixes' already exists
+
+2026-12-23T18:19:04.447Z [REPORT] Generated morning report at runs/morning-report.html
+2026-12-23T18:19:41.927Z [RESTART] Resumed run run-1798045394944 from checkpoint (restart count: 6)
+2026-12-23T18:19:42.824Z [SHIFT] Fatal error in night shift runner: Command failed: git checkout -b night-shift/idempotency-fixes
+fatal: a branch named 'night-shift/idempotency-fixes' already exists
+
+2026-12-23T18:19:42.833Z [REPORT] Generated morning report at runs/morning-report.html
