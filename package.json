@@ -1,0 +1,32 @@
+{
+  "name": "idempotency-guard",
+  "version": "1.0.0",
+  "description": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:faults": "node dist/target-webhooks/fault-harness.js",
+    "start": "node dist/src/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zaidaniskhan14-debug/idempotency-guard.git"
+  },
+  "keywords": [],
+  "bugs": {
+    "url": "https://github.com/zaidaniskhan14-debug/idempotency-guard/issues"
+  },
+  "homepage": "https://github.com/zaidaniskhan14-debug/idempotency-guard#readme",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
