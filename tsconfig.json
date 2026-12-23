@@ -1,18 +1,21 @@
 {
-  "compilerOptions": {
-    "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "outDir": "dist",
-    "rootDir": ".",
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noImplicitReturns": true,
-    "skipLibCheck": true
-  },
-  "include": [
-    "src/**/*.ts",
-    "target-webhooks/**/*.ts"
-  ]
+    "compilerOptions":  {
+                            "target":  "ES2022",
+                            "module":  "NodeNext",
+                            "moduleResolution":  "NodeNext",
+                            "outDir":  "dist",
+                            "rootDir":  ".",
+                            "strict":  true,
+                            "noUnusedLocals":  true,
+                            "noUnusedParameters":  true,
+                            "noImplicitReturns":  true,
+                            "skipLibCheck":  true,
+                            "types":  [
+                                          "node"
+                                      ]
+                        },
+    "include":  [
+                    "src/**/*.ts",
+                    "target-webhooks/**/*.ts"
+                ]
 }
