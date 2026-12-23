@@ -1,0 +1,220 @@
+2026-12-23T17:03:14.948Z [SHIFT] Started new night shift run run-1798045394944 in fast mode
+2026-12-23T17:03:15.148Z [GATE] Branch guard active. On remediation branch: night-shift/idempotency-fixes
+2026-12-23T17:03:15.150Z [[AUDITOR] Auditing handler: payment-charge] undefined
+2026-12-23T17:03:15.316Z [AUDITOR] [AUDITOR] Handler payment-charge failed audit: Command failed: node dist/target-webhooks/fault-harness.js --handler payment-charge
+{"error":"Handler not found: payment-charge"}
+
+2026-12-23T17:03:15.317Z [[AUDITOR] Auditing handler: order-create] undefined
+2026-12-23T17:03:15.503Z [AUDITOR] [AUDITOR] Handler order-create failed audit: Command failed: node dist/target-webhooks/fault-harness.js --handler order-create
+{"error":"Handler not found: order-create"}
+
+2026-12-23T17:03:15.505Z [[AUDITOR] Auditing handler: subscription-renew] undefined
+2026-12-23T17:03:15.661Z [AUDITOR] [AUDITOR] Handler subscription-renew failed audit: Command failed: node dist/target-webhooks/fault-harness.js --handler subscription-renew
+{"error":"Handler not found: subscription-renew"}
+
+2026-12-23T17:03:15.662Z [[AUDITOR] Auditing handler: audit-log-append] undefined
+2026-12-23T17:03:15.970Z [[FIXER] Attempting fix for charge using tirion CLI (attempt 1)] undefined
+2026-12-23T17:04:46.079Z [AUDITOR] [FIXER] Tirion CLI attempt 1 failed for charge: Command failed: tirion --prompt Fix idempotency and duplication for handler charge
+tirion: session sess_54ca16057f37c2ee
+warning: In Auto, shell commands can reach the network without asking, since this machine's sandbox can't close it · the restricted token can't close it; Windows 11 24H2 and later run commands in the process container, which does
+tool: grep, chargeTirion
+tool: grep, charge
+tool: read_slice, target-webhooks/handlers/charge.ts
+tool: glob, **/*.ts
+tool: read_slice, target-webhooks/handlers/inventory-reserve.ts
+tool: grep, recordSideEffect
+tool: read_slice, target-webhooks/handlers/invoice-email.ts
+tool: shell, npm test
+
+2026-12-23T17:04:46.099Z [[FIXER] Attempting fix for charge using tirion CLI (attempt 2)] undefined
+2026-12-23T17:06:16.201Z [AUDITOR] [FIXER] Tirion CLI attempt 2 failed for charge: Command failed: tirion --prompt Fix idempotency and duplication for handler charge
+tirion: session sess_875fc0fce97714bb
+warning: In Auto, shell commands can reach the network without asking, since this machine's sandbox can't close it · the restricted token can't close it; Windows 11 24H2 and later run commands in the process container, which does
+tool: grep, chargeTirion
+tool: grep, charge
+tool: read_slice, target-webhooks/handlers/charge.ts
+tool: glob, target-webhooks/**/*.ts
+tool: read_slice, target-webhooks/handlers/refund.ts
+tool: glob, target-webhooks/**/*.test.ts
+tool: glob, **/*.test.ts
+tool: glob, src/**/*.ts
+tool: read_slice, target-webhooks/ledger.ts
+tool: grep, recordSideEffect
+tool: read_slice, target-webhooks/handlers/invoice-email.ts
+tool: shell, npm test
+
+2026-12-23T17:06:16.213Z [[FIXER] Tirion unavailable/failed for charge, writing deterministic fallback implementation.] undefined
+2026-12-23T17:06:16.232Z [AUDITOR] [FIXER] Verification failed for charge: spawn EINVAL
+2026-12-23T17:06:16.585Z [FIXER] Error fixing handler charge: spawn EINVAL
+2026-12-23T17:06:18.779Z [[FIXER] Attempting fix for refund using tirion CLI (attempt 1)] undefined
+2026-12-23T17:07:48.851Z [AUDITOR] [FIXER] Tirion CLI attempt 1 failed for refund: Command failed: tirion --prompt Fix idempotency and duplication for handler refund
+tirion: session sess_93410ba4784f80ef
+warning: In Auto, shell commands can reach the network without asking, since this machine's sandbox can't close it · the restricted token can't close it; Windows 11 24H2 and later run commands in the process container, which does
+tool: grep, refund
+tool: read_slice, target-webhooks/handlers/refund.ts
+tool: glob, target-webhooks/**/*.ts
+tool: read_slice, target-webhooks/handlers/charge.ts
+tool: glob, *test*
+tool: glob, *
+tool: read_slice, package.json
+tool: grep, refund
+tool: read_slice, target-webhooks/handlers/invoice-email.ts
+tool: read_slice, target-webhooks/handlers/inventory-reserve.ts
+tool: read_slice, target-webhooks/handlers/shipment-dispatch.ts
+tool: read_slice, target-webhooks/handlers/audit-log-append.ts
+tool: read_slice, target-webhooks/ledger.ts
+tool: shell, npm run test:faults
+tool: shell, npm run test:faults, failed: exit 1
+permission: allowed once: the selected permission was applied
+tool: shell, node dist/target-webhooks/fault-harness.js
+tool: shell, npm run build
+
+2026-12-23T17:07:48.860Z [[FIXER] Attempting fix for refund using tirion CLI (attempt 2)] undefined
+2026-12-23T17:09:19.197Z [AUDITOR] [FIXER] Tirion CLI attempt 2 failed for refund: Command failed: tirion --prompt Fix idempotency and duplication for handler refund
+tirion: session sess_423f22791b0613f4
+warning: In Auto, shell commands can reach the network without asking, since this machine's sandbox can't close it · the restricted token can't close it; Windows 11 24H2 and later run commands in the process container, which does
+tool: grep, refund
+tool: read_slice, target-webhooks/handlers/refund.ts
+tool: glob, **/*.ts
+tool: read_slice, target-webhooks/handlers/charge.ts
+tool: glob, **/*.ts
+tool: grep, recordSideEffect
+tool: read_slice, target-webhooks/ledger.ts
+tool: grep, hasSideEffect|hasBeenProcessed|has|hasProcessed|already|isProcessed
+tool: glob, *.ts
+tool: read_slice, target-webhooks/handlers/inventory-reserve.ts
+tool: shell, npm test
+tool: shell, npm test, failed: exit 1
+permission: allowed once: the selected permission was applied
+tool: shell, cmd /c "npm test"
+
+2026-12-23T17:09:19.201Z [[FIXER] Tirion unavailable/failed for refund, writing deterministic fallback implementation.] undefined
+2026-12-23T17:09:19.212Z [AUDITOR] [FIXER] Verification failed for refund: spawn EINVAL
+2026-12-23T17:09:19.383Z [FIXER] Error fixing handler refund: spawn EINVAL
+2026-12-23T17:09:21.548Z [[FIXER] Attempting fix for invoice-email using tirion CLI (attempt 1)] undefined
+2026-12-23T17:10:51.599Z [AUDITOR] [FIXER] Tirion CLI attempt 1 failed for invoice-email: Command failed: tirion --prompt Fix idempotency and duplication for handler invoice-email
+tirion: session sess_aac55f67757ce526
+warning: In Auto, shell commands can reach the network without asking, since this machine's sandbox can't close it · the restricted token can't close it; Windows 11 24H2 and later run commands in the process container, which does
+tool: grep, invoice-email
+tool: read_slice, target-webhooks/handlers/invoice-email.ts
+tool: glob, *invoice*
+tool: grep, invoiceEmailHandler
+tool: glob, target-webhooks/**/*.ts
+tool: read_slice, target-webhooks/handlers/charge.ts
+tool: glob, test*
+tool: read_slice, package.json
+tool: glob, src/**/*.ts
+tool: read_slice, target-webhooks/fault-harness.ts
+tool: read_slice, target-webhooks/ledger.ts
+tool: shell, npm run test:faults -- --handler invoice-email
+
+2026-12-23T17:10:51.617Z [[FIXER] Attempting fix for invoice-email using tirion CLI (attempt 2)] undefined
+2026-12-23T17:12:21.719Z [AUDITOR] [FIXER] Tirion CLI attempt 2 failed for invoice-email: Command failed: tirion --prompt Fix idempotency and duplication for handler invoice-email
+tirion: session sess_8b474b042f5c2585
+warning: In Auto, shell commands can reach the network without asking, since this machine's sandbox can't close it · the restricted token can't close it; Windows 11 24H2 and later run commands in the process container, which does
+tool: grep, invoice-email
+tool: read_slice, target-webhooks/handlers/invoice-email.ts
+tool: grep, ledger
+tool: read_slice, target-webhooks/handlers/charge.ts
+tool: glob, *
+tool: read_slice, target-webhooks/ledger.ts
+tool: grep, invoice-email
+tool: glob, *
+tool: grep, sideEffectCount
+tool: glob, *test*
+tool: read_slice, package.json
+tool: glob, *.ts
+tool: read_slice, target-webhooks/handlers/audit-log-append.ts
+tool: read_slice, target-webhooks/handlers/inventory-reserve.ts
+tool: read_slice, target-webhooks/handlers/refund.ts
+tool: read_slice, target-webhooks/handlers/shipment-dispatch.ts
+tool: read_slice, target-webhooks/fault-harness.ts
+tool: shell, npm run test:faults -- --handler invoice-email
+
+2026-12-23T17:12:21.722Z [[FIXER] Tirion unavailable/failed for invoice-email, writing deterministic fallback implementation.] undefined
+2026-12-23T17:12:21.731Z [AUDITOR] [FIXER] Verification failed for invoice-email: spawn EINVAL
+2026-12-23T17:12:21.885Z [FIXER] Error fixing handler invoice-email: spawn EINVAL
+2026-12-23T17:12:24.027Z [[FIXER] Attempting fix for inventory-reserve using tirion CLI (attempt 1)] undefined
+2026-12-23T17:13:54.096Z [AUDITOR] [FIXER] Tirion CLI attempt 1 failed for inventory-reserve: Command failed: tirion --prompt Fix idempotency and duplication for handler inventory-reserve
+tirion: session sess_62c1cc909e424b1f
+warning: In Auto, shell commands can reach the network without asking, since this machine's sandbox can't close it · the restricted token can't close it; Windows 11 24H2 and later run commands in the process container, which does
+tool: grep, reserve
+tool: read_slice, target-webhooks/handlers/inventory-reserve.ts
+tool: glob, target-webhooks/**/*.ts
+tool: read_slice, target-webhooks/handlers/charge.ts
+tool: read_slice, target-webhooks/handlers/invoice-email.ts
+tool: read_slice, target-webhooks/handlers/shipment-dispatch.ts
+tool: grep, recordSideEffect
+tool: read_slice, target-webhooks/handlers/refund.ts
+tool: glob, src/**/*.ts
+tool: grep, inventory-reserve
+tool: shell, npm test
+tool: shell, npm test, failed: exit 1
+tool: shell, node --test
+
+2026-12-23T17:13:54.098Z [[FIXER] Attempting fix for inventory-reserve using tirion CLI (attempt 2)] undefined
+2026-12-23T17:15:24.181Z [AUDITOR] [FIXER] Tirion CLI attempt 2 failed for inventory-reserve: Command failed: tirion --prompt Fix idempotency and duplication for handler inventory-reserve
+tirion: session sess_96e45f63b81fd1d3
+warning: In Auto, shell commands can reach the network without asking, since this machine's sandbox can't close it · the restricted token can't close it; Windows 11 24H2 and later run commands in the process container, which does
+tool: grep, reserve
+tool: read_slice, target-webhooks/handlers/inventory-reserve.ts
+tool: glob, **/*
+tool: read_slice, target-webhooks/handlers/charge.ts
+tool: read_slice, target-webhooks/handlers/invoice-email.ts
+tool: read_slice, target-webhooks/handlers/shipment-dispatch.ts
+tool: grep, inventory-reserve
+tool: glob, **/*
+tool: read_slice, src/agents/fixer.ts
+tool: shell, npm test
+tool: shell, npm test, failed: exit 1
+permission: allowed once: the selected permission was applied
+tool: shell, cmd /c "npm test"
+
+2026-12-23T17:15:24.194Z [[FIXER] Tirion unavailable/failed for inventory-reserve, writing deterministic fallback implementation.] undefined
+2026-12-23T17:15:24.202Z [AUDITOR] [FIXER] Verification failed for inventory-reserve: spawn EINVAL
+2026-12-23T17:15:24.377Z [FIXER] Error fixing handler inventory-reserve: spawn EINVAL
+2026-12-23T17:15:26.520Z [[FIXER] Attempting fix for shipment-dispatch using tirion CLI (attempt 1)] undefined
+2026-12-23T17:16:56.572Z [AUDITOR] [FIXER] Tirion CLI attempt 1 failed for shipment-dispatch: Command failed: tirion --prompt Fix idempotency and duplication for handler shipment-dispatch
+tirion: session sess_5c5dfaf99fc0bd1c
+warning: In Auto, shell commands can reach the network without asking, since this machine's sandbox can't close it · the restricted token can't close it; Windows 11 24H2 and later run commands in the process container, which does
+tool: grep, shipment-dispatch
+tirion: provider retry 1, server error, retrying in 0s, This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: read_slice, target-webhooks/handlers/shipment-dispatch.ts
+tool: glob, **/*.ts
+tool: read_slice, target-webhooks/handlers/charge.ts
+tool: glob, **/*.test.ts
+tool: read_slice, target-webhooks/ledger.ts
+tool: glob, **/*.ts
+tool: grep, shipment-dispatch
+tool: glob, **/*.ts
+tool: read_slice, target-webhooks/handlers/invoice-email.ts
+tool: read_slice, target-webhooks/handlers/refund.ts
+tool: read_slice, target-webhooks/handlers/inventory-reserve.ts
+tool: read_slice, target-webhooks/handlers/audit-log-append.ts
+tool: shell, npm test
+tool: shell, npm test, failed: exit 1
+
+2026-12-23T17:16:56.578Z [[FIXER] Attempting fix for shipment-dispatch using tirion CLI (attempt 2)] undefined
+2026-12-23T17:18:26.637Z [AUDITOR] [FIXER] Tirion CLI attempt 2 failed for shipment-dispatch: Command failed: tirion --prompt Fix idempotency and duplication for handler shipment-dispatch
+tirion: session sess_de8f7391dfa1d89a
+warning: In Auto, shell commands can reach the network without asking, since this machine's sandbox can't close it · the restricted token can't close it; Windows 11 24H2 and later run commands in the process container, which does
+tool: grep, shipment-dispatch
+tool: read_slice, target-webhooks/handlers/shipment-dispatch.ts
+tool: glob, **/*.ts
+tool: read_slice, target-webhooks/handlers/charge.ts
+tool: read_slice, target-webhooks/handlers/inventory-reserve.ts
+tool: read_slice, target-webhooks/handlers/refund.ts
+tool: read_slice, target-webhooks/handlers/invoice-email.ts
+tool: read_slice, target-webhooks/handlers/audit-log-append.ts
+tool: grep, shipment-dispatch
+tool: glob, **/*.ts
+tool: shell, npm test
+tool: shell, npm test, failed: exit 1
+tool: shell, node --test
+
+2026-12-23T17:18:26.669Z [[FIXER] Tirion unavailable/failed for shipment-dispatch, writing deterministic fallback implementation.] undefined
+2026-12-23T17:18:26.681Z [AUDITOR] [FIXER] Verification failed for shipment-dispatch: spawn EINVAL
+2026-12-23T17:18:26.881Z [FIXER] Error fixing handler shipment-dispatch: spawn EINVAL
+2026-12-23T17:18:29.163Z [[POLICY_HOLD] Handler audit-log-append placed on policy hold.] undefined
+2026-12-23T17:18:29.174Z [REPORT] Generated morning report at runs/morning-report.html
+2026-12-23T17:18:29.176Z [REPORT] Night shift completed successfully.

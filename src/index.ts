@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { CheckpointState, RunMode, loadOrInitializeCheckpoint, writeCheckpointAtomically } from "./state/checkpoint.js";
-import { createLogger, Logger } from "./logging/logger.js";
+import { RunMode, loadOrInitializeCheckpoint, writeCheckpointAtomically } from "./state/checkpoint.js";
+import { createLogger } from "./logging/logger.js";
 import { ensureRemediationBranch } from "./git/branch-guard.js";
 import { auditNextHandlers } from "./agents/auditor.js";
 import { fixSingleHandler } from "./agents/fixer.js";

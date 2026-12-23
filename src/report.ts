@@ -1,5 +1,4 @@
 import fs from "node:fs";
-import path from "node:path";
 import { CheckpointState } from "./state/checkpoint.js";
 import { Logger } from "./logging/logger.js";
 import { RUNS_DIR, MORNING_REPORT_HTML_FILE } from "./constants.js";
@@ -23,7 +22,7 @@ export function generateMorningReport(state: CheckpointState, logger: Logger): v
   const handlerRows = Object.keys(handlers).map((name) => {
     const h = handlers[name];
     const status = typeof h === "string" ? h : h.status || "PENDING";
-    const patchSource = typeof h === "object" && h.patchSource ? h.patchSource : (state.patchSource || "none");
+    const patchSource = typeof h === "object" && h.patchSource ? h.patchSource : ("none");
 
     if (status === "FIXED") fixedCount++;
     if (status === "NEEDS_SRE_POLICY") policyHoldCount++;

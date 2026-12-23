@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import constants from "../constants.js";
 
 export type RunMode = "fast" | "overnight";
 

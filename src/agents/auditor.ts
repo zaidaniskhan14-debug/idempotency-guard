@@ -25,12 +25,12 @@ export async function auditNextHandlers(state: any, logger: any): Promise<string
       continue;
     }
 
-    logger.info(`[AUDITOR] Auditing handler: ${handler}`);
+    logger.log(`[AUDITOR] Auditing handler: ${handler}`);
     try {
       await runCommand('node', ['dist/target-webhooks/fault-harness.js', '--handler', handler], 60000);
       state.handlers[handler] = 'PASSED';
     } catch (err: any) {
-      logger.error(`[AUDITOR] Handler ${handler} failed audit: ${err.message}`);
+      logger.log("AUDITOR", `[AUDITOR] Handler ${handler} failed audit: ${err.message}`);
       state.handlers[handler] = 'FAILED';
       failingHandlers.push(handler);
     }

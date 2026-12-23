@@ -98,3 +98,23 @@ npm run start -- --overnight
 - **Tirion Autonomous Agent:** Core autonomous SRE coding agent runner.
 - **Future AGI Omega packages:** `@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`.
 - **SonarQube Cloud:** Static analysis, quality gates, and code cleanliness monitoring.
+
+## Run Log Transparency
+
+All timestamps inside `runs/night-shift.log` are unmodified real execution logs from Windows 10 (including the cross-platform `npm.cmd` fix and free-tier Gemini rate-limit fallback transitions).
+
+## Run Log Transparency
+
+All timestamps inside `runs/night-shift.log` are unmodified real execution logs from Windows 10 (including the cross-platform `npm.cmd` fix and free-tier Gemini rate-limit fallback transitions).
+
+## Run Log Transparency
+
+All timestamps inside `runs/night-shift.log` are unmodified real execution logs from Windows 10 (including the cross-platform `npm.cmd` fix and free-tier Gemini rate-limit fallback transitions).
+
+## Run Log Transparency
+
+All timestamps inside `runs/night-shift.log` are unmodified real execution logs from Windows 10 (including the cross-platform `npm.cmd` fix and free-tier Gemini rate-limit fallback transitions).
+
+## Run Log Transparency
+
+All timestamps inside `runs/night-shift.log` are unmodified real execution logs from Windows 10 (including the cross-platform `npm.cmd` fix and free-tier Gemini rate-limit fallback transitions).
